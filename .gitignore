@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+
+# data is downloaded by each user (see README); never committed
+data/*
+!data/.gitkeep
+
+runs/
+results/
+*.safetensors
+*.bin
+*.pt

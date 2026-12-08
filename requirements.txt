@@ -1,0 +1,11 @@
+# Tested with torch 2.10 (CUDA 12.8) and transformers 5.1.
+# For a specific CUDA build: pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+transformers>=5.1
+accelerate>=0.25
+numpy
+pyyaml
+tqdm
+wordfreq>=3.1
+langid>=1.1.6
+pytest

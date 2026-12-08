@@ -1,0 +1,26 @@
+seed: 0
+device: cuda
+output_dir: runs
+data:
+  processed_dir: data/processed_h11
+  prompt_suite: data/processed/prompt_suite_h11.jsonl
+model:
+  name: Qwen/Qwen2.5-0.5B
+  dtype: float32
+training:
+  seq_len: 512
+  micro_batch: 8
+  grad_accum: 4
+  lr: 2.0e-05
+  router_lr: 0.001
+  epochs: 1
+  warmup_steps: 50
+  log_every: 10
+  eval_every: 250
+  eval_batches: 80
+  gen_eval_every: 0
+  gen_eval_limit: 96
+  clip: 1.0
+  grad_checkpointing: false
+  max_steps: 1419
+run_name: dense_h11_s0

@@ -1,0 +1,6 @@
+{
+ "_note": "Zipf-frequency ceilings per target band (a word rarer than the ceiling is 'above level'). Chosen by scripts/sweep_register_threshold.py on graded validation texts: the simple ceiling is the cutoff that best separates simple from advanced reference texts (en 4.5, effect 1.0 SD; es 4.0, effect 1.3 SD); intermediate is 0.5 looser. zh has no graded corpus: it borrows the en values (unvalidated). See notes/register_validation.md.",
+ "en": {"simple": 4.5, "intermediate": 4.0},
+ "es": {"simple": 4.0, "intermediate": 3.5},
+ "zh": {"simple": 4.5, "intermediate": 4.0}
+}

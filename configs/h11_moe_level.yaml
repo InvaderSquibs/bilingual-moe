@@ -1,0 +1,59 @@
+seed: 0
+device: cuda
+output_dir: runs
+data:
+  processed_dir: data/processed_h11
+  prompt_suite: data/processed/prompt_suite_h11.jsonl
+model:
+  name: Qwen/Qwen2.5-0.5B
+  dtype: float32
+  moe: true
+  num_experts: 8
+  top_k: 2
+  moe_layers: 2
+  noise_std: 0.01
+  expert_map:
+    lang:
+      en:
+      - 0
+      es:
+      - 1
+      zh:
+      - 2
+    register:
+      simple:
+      - 3
+      intermediate:
+      - 4
+      advanced:
+      - 5
+    domain:
+      medical:
+      - 6
+      finance:
+      - 7
+      paralegal:
+      - 7
+training:
+  seq_len: 512
+  micro_batch: 8
+  grad_accum: 4
+  lr: 2.0e-05
+  router_lr: 0.001
+  epochs: 1
+  warmup_steps: 50
+  log_every: 10
+  eval_every: 250
+  eval_batches: 80
+  gen_eval_every: 0
+  gen_eval_limit: 96
+  clip: 1.0
+  grad_checkpointing: false
+  routing: both
+  route_sup_mode: per_axis
+  route_axis_weights:
+    lang: 1.0
+    register: 1.0
+    domain: 0.0
+  max_steps: 1419
+run_name: moe_level_h11_s0
